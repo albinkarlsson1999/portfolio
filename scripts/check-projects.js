@@ -7,7 +7,10 @@ async function fetchReadme(link) {
     const repo = new URL(link).pathname.slice(1); // "ägare/repo"
 
     const response = await fetch(`https://api.github.com/repos/${repo}/readme`, {
-        headers: { Accept: "application/vnd.github.raw+json" },
+        headers: {
+            Accept: "application/vnd.github.raw+json",
+            ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }),
+        },
     });
     if (!response.ok) throw new Error(`${repo}: GitHub answered ${response.status}`);
 
@@ -113,5 +116,6 @@ for (const project of projects) {
         console.log(answer.reason);
     } catch (error) {
         console.error(`Skipping ${project.title.sv}: ${error.message}`);
+        process.exitCode = 1;
     }
 }
