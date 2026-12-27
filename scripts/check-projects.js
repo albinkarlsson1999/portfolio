@@ -1,4 +1,7 @@
 import projects from "../src/data/projects.js";
+import {readFile, writeFile} from "node:fs/promises";
+
+const projectFile = new URL("../src/data/projects.js", import.meta.url);
 
 async function fetchReadme(link) {
     const repo = new URL(link).pathname.slice(1); // "ägare/repo"
