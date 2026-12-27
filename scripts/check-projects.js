@@ -68,14 +68,31 @@ async function askAI(prompt) {
     return data.content.find((block) => block.type === "text").text;
 }
 
+function parseAnswer(text) {
+    const answer = JSON.parse(text);
+
+    if (typeof answer.outdated !== "boolean") {
+        throw new Error("Outdated is not true or false")
+    }
+    if (answer.outdated && (!answer.sv || !answer.en)) {
+        throw new Error("Outdated, but new text is missing")
+    }
+
+    return answer;
+}
+
 for (const project of projects) {
     if (!project.link) continue;
 
     try {
         const readme = await fetchReadme(project.link);
-        const answer = await askAI(buildPrompt(project, readme));
+        const answer = parseAnswer(await askAI(buildPrompt(project, readme)));
 
-        console.log(`\n=== ${project.title.sv}`);
+        if (!answer.outdated) {
+            console.log(`${project.title.sv}: OK`)
+            continue
+        }
+        console.log(`${project.title.sv}: inaktuell`);
         console.log(answer);
     } catch (error) {
         console.error(`Skipping ${project.title.sv}: ${error.message}`);
