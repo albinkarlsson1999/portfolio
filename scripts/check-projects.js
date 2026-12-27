@@ -51,10 +51,11 @@ Svara bara med JSON, utan kodblock:
 
 for (const project of projects) {
     if (!project.link) continue;
-    const readme = await fetchReadme(project.link);
 
-    console.log(`\n=== ${project.title.sv}`);
-    console.log(project.description.sv);
-    console.log("--- README");
-    console.log(readme.slice(0, 500));
+    try {
+        const readme = await fetchReadme(project.link);
+        console.log(buildPrompt(project, readme));
+    } catch (error) {
+        console.error(`Skipping ${project.title.sv}: ${error.message}`);
+    }
 }
