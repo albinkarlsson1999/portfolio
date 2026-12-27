@@ -30,21 +30,6 @@ const projects = [
         link: "https://github.com/albinkarlsson1999/homelab",
     },
     {
-        title: {sv: "CO-Calendar", en: "CO-Calendar"},
-        image: "project-images/co-calendar-dashboard.webp",
-        imageAlt: {sv: "CO-Calendar startsida", en: "CO-Calendar main page"},
-        imageCaption: {
-            sv: "Månadsvyn med delade händelser och listor under, som till exempel en gemensam inköpslista",
-            en: "The month view with shared events, and lists below, such as a shared shopping list",
-        },
-        description: {
-            sv: "En kalender och listapp med öppen källkod för att planera tillsammans, byggd med en klasskamrat. Annvändare kan dela kalendrar och listor med varandra, med inloggning via signerade cookies och skydd mot XSS. Jag byggde bland annat listfunktionen och stora delar av backenden",
-            en: "An open source calendar and list app for planning together, built with a classmate. Users can share calendars and lists with each other, with signed-cookie authentication and XSS-safe rendering. Among other things, I built the lists feature and big parts of the backend",
-        },
-        tags: ["JavaScript", "Node.js", "Express", "MariaDB"],
-        link: "https://github.com/alexanderSaila/Web-Development-Project",
-    },
-    {
         title: {sv: "Ombyggd 3D-skrivare", en: "Modified 3D printer"},
         image: "project-images/ender5-dashboard.webp",
         imageAlt: {sv: "Skärmdump från Home Assistant som visar data från printern", en: "Screenshot from Home Assistant showing printer data"},
