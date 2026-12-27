@@ -1,5 +1,20 @@
 const projects = [
     {
+        title: {sv: "My IPTV", en: "My IPTV"},
+        image: "project-images/my-iptv.webp",
+        imageAlt: {sv: "Kanallistan i My IPTV", en: "The channel list in My IPTV"},
+        imageCaption: {
+            sv: "Valda kanaler i webbappen, redo att sparas till spellistan",
+            en: "Selected channels in the web app, ready to be saved to the playlist",
+        },
+        description: {
+            sv: "En webbapp där jag väljer tv-kanaler från mobilen och får dem i min mediaserver några minuter senare. Appen sparar valet via GitHubs API, en GitHub Action bygger spellistan och servern uppdaterar Jellyfin automatiskt. Helt utan backend, och andra kan använda den med sin egen lista",
+            en: "A web app where I pick TV channels on my phone and get them on my media server minutes later. The app saves the selection through the GitHub API, a GitHub Action builds the playlist and the server updates Jellyfin automatically. There is no backend, and anyone can use it with their own list",
+        },
+        tags: ["React", "Python", "GitHub Actions", "Jellyfin"],
+        link: "https://github.com/albinkarlsson1999/my-iptv-web",
+    },
+    {
         title: {sv: "Homelab", en: "Homelab"},
         image: "project-images/homepage-dashboard.webp",
         imageAlt: {sv: "Homepage dashboarden för min homelab", en: "The homepage dashboard for my homelab"},
