@@ -25,3 +25,6 @@ dist-ssr
 
 # Stuff for printing 
 /print
+
+# Secrets
+.env
