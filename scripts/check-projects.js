@@ -84,6 +84,16 @@ function parseAnswer(text) {
     return answer;
 }
 
+function replaceText(source, oldText, newText) {
+    const oldString = JSON.stringify(oldText);
+    const newString = JSON.stringify(newText);
+
+    if (!source.includes(oldString)) {
+        throw new Error("Could not find the old text in projects.js");
+    }
+    return source.replace(oldString, () => newString);
+}
+
 for (const project of projects) {
     if (!project.link) continue;
 
@@ -96,7 +106,11 @@ for (const project of projects) {
             continue
         }
         console.log(`${project.title.sv}: inaktuell`);
-        console.log(answer);
+        let source = await readFile(projectFile, "utf8");
+        source = replaceText(source, project.description.sv, answer.sv);
+        source = replaceText(source, project.description.en, answer.en);
+        await writeFile(projectFile, source);
+        console.log(answer.reason);
     } catch (error) {
         console.error(`Skipping ${project.title.sv}: ${error.message}`);
     }
