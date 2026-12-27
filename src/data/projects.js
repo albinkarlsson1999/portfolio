@@ -23,8 +23,8 @@ const projects = [
             en: "The Homepage dashboard showing server resources and all services running in Docker, grouped by purpose",
         },
         description: {
-            sv: "Min egen server med Proxmox som driver mitt smarta hem, media och nätverk. Tjänsterna är uppdelade på virtuella maskiner och containrar, körs i Docker och driftsätts med GitOps: jag pushar till Git och Portainer rullar ut ändringen. Fjärråtkomst sker via Cloudflare Tunnel utan öppna portar, och inga hemligheter hamnar i Git",
-            en: "My own Proxmox server running my smart home, media and network. Services are split across virtual machines and containers, run in Docker and are deployed with GitOps: I push to Git and Portainer rolls out the change. Remote access goes through Cloudflare Tunnel with no open ports, and no secrets end up in Git",
+            sv: "Min egen server med Proxmox som driver mitt smarta hem, media och nätverk. Tjänsterna är uppdelade på virtuella maskiner och containrar, körs i Docker och driftsätts med GitOps: jag pushar till Git och Arcane rullar ut ändringen. Fjärråtkomst sker via Cloudflare Tunnel utan öppna portar, och inga hemligheter hamnar i Git",
+            en: "My own Proxmox server running my smart home, media and network. Services are split across virtual machines and containers, run in Docker and are deployed with GitOps: I push to Git and Arcane rolls out the change. Remote access goes through Cloudflare Tunnel with no open ports, and no secrets end up in Git",
         },
         tags: ["Proxmox", "Docker", "Linux", "GitOps", "Cloudflare", "Home Assistant"],
         link: "https://github.com/albinkarlsson1999/homelab",
