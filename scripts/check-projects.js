@@ -46,7 +46,26 @@ Svara bara med JSON, utan kodblock:
     "en": "ny text, eller null"
 }
     `
+}
 
+async function askAI(prompt) {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "x-api-key": process.env.ANTHROPIC_API_KEY,
+            "anthropic-version": "2023-06-01"
+        },
+        body: JSON.stringify({
+            model: "claude-haiku-5-5",
+            max_tokens: 4000,
+            messages: [{ role: "user", content: prompt }]
+        }),
+    });
+    if (!response.ok) { throw new Error(`AI answered ${response.status}: ${await response.text()}`); }
+
+    const data = await response.json();
+    return data.content.find((block) => block.type === "text").text;
 }
 
 for (const project of projects) {
@@ -54,7 +73,10 @@ for (const project of projects) {
 
     try {
         const readme = await fetchReadme(project.link);
-        console.log(buildPrompt(project, readme));
+        const answer = await askAI(buildPrompt(project, readme));
+
+        console.log(`\n=== ${project.title.sv}`);
+        console.log(answer);
     } catch (error) {
         console.error(`Skipping ${project.title.sv}: ${error.message}`);
     }
