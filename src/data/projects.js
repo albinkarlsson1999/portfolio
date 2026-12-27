@@ -17,16 +17,16 @@ const projects = [
     {
         title: {sv: "Homelab", en: "Homelab"},
         image: "project-images/homepage-dashboard.webp",
-        imageAlt: {sv: "Homepage dashboarden för min homelab", en: "The homepage dashboard for my homelab"},
+        imageAlt: {sv: "Homepage-dashboarden för min homelab", en: "The Homepage dashboard for my homelab"},
         imageCaption: {
             sv: "Homepage-dashboarden med serverns resurser och alla tjänster som körs i Docker, sorterade efter användning",
             en: "The Homepage dashboard showing server resources and all services running in Docker, grouped by purpose",
         },
         description: {
-            sv: "Min egen server som körs på en Raspberry Pi 5 som driver mitt smarta hem med media och nätverk. Alla tjänster körs i Docker och driftsätts med GitOps. Jag pushar till Git och Portainer uppdaterar sig automatiskt. Fjärråtkomst sker via Cloudflare Tunnel utan öppna portar och inga hemligheter hamnar i Git",
-            en: "My own Raspberry Pi 5 server running my smart home, media and network. Every service runs in Docker and is deployed with GitOps. I push to Git and Portainer redeploys automatically. Remote access goes through Cloudflare Tunnel with no open ports and no secrets ever appear on Git",
+            sv: "Min egen server med Proxmox som driver mitt smarta hem, media och nätverk. Tjänsterna är uppdelade på virtuella maskiner och containrar, körs i Docker och driftsätts med GitOps: jag pushar till Git och Arcane rullar ut ändringen. Fjärråtkomst sker via Cloudflare Tunnel utan öppna portar, och inga hemligheter hamnar i Git",
+            en: "My own Proxmox server running my smart home, media and network. Services are split across virtual machines and containers, run in Docker and are deployed with GitOps: I push to Git and Arcane rolls out the change. Remote access goes through Cloudflare Tunnel with no open ports, and no secrets end up in Git",
         },
-        tags: ["Docker", "Linux", "GitOps", "Portainer", "Cloudflare", "Home Assistant"],
+        tags: ["Proxmox", "Docker", "Linux", "GitOps", "Cloudflare", "Home Assistant"],
         link: "https://github.com/albinkarlsson1999/homelab",
     },
     {
